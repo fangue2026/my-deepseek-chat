@@ -59,6 +59,23 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+try:
+    CORRECT_PASSWORD = st.secrets.get("APP_PASSWORD", "123456")
+except Exception:
+    CORRECT_PASSWORD = "123456"
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    pwd = st.text_input("请输入访问暗号：", type="password")
+    if st.button("进入小凡"):
+        if pwd == CORRECT_PASSWORD:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("暗号不对，别瞎试。")
+    st.stop()
 
 st.title("小凡")
 
